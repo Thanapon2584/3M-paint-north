@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วันนี้วันไรหว่า</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- ไอคอนทั้งหมด -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+    <filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7zM12 9l5 6M17 9l-5 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l6-5 4 3 3-3 4 4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.400 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 14h18M12 9C9 9 7 7.500 7.500 6S10.500 4 12 9c1.500-5 4-4 4.500-3S15 9 12 9z"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16M5 21v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8M5 15q2 2 3.500 0 2 2 3.500 0 2 2 3.500 0 2 2 3.500 0M12 11V7M12 2q3 3 0 4-3-1 0-4z"/></symbol>
+  </svg>
+
+  <div id="sky" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- หน้า 1: รูปปก -->
+  <section class="screen" id="cover">
+    <div class="stage">
+    <button type="button" class="photo" id="photoBtn" aria-label="แตะรูปเพื่อไปหน้าใส่รหัส">
+      <span class="empty">
+        <svg class="icon big"><use href="#i-image"/></svg>
+        
+      </span>
+      <img src="Screenshot_2026-12-15_223845.PNG" alt="รูปของเรา" >
+    </button>
+      <svg class="icon spark fill s1" aria-hidden="true"><use href="#i-sparkle"/></svg><svg class="icon spark fill s2" aria-hidden="true"><use href="#i-sparkle"/></svg><svg class="icon spark fill s3" aria-hidden="true"><use href="#i-sparkle"/></svg><svg class="icon spark fill s4" aria-hidden="true"><use href="#i-sparkle"/></svg>
+    </div>
+    <p class="cover-names" id="coverNames"></p>
+    <p class="hint"><svg class="icon fill"><use href="#i-heart"/></svg> แตะที่รูป 1 ครั้ง</p>
+  </section>
+
+  <!-- หน้า 2: ใส่รหัส -->
+  <section class="screen" id="lock" hidden>
+    <div class="ring"><svg class="icon big"><use href="#i-lock"/></svg></div>
+    <h2>;วันครบรอบวันที่เท่าไรน้า</h2>
+    <div class="dots" id="dots"></div>
+    <p id="message" role="status">รหัส 6 หลัก</p>
+    <div class="keypad" id="keypad"></div>
+  </section>
+
+  <!-- หน้า 3: จอหลัก -->
+  <main class="screen" id="home" hidden>
+    <h1 id="names"></h1>
+    <div class="garland" aria-hidden="true"></div>
+    <div class="card">
+      <svg class="icon spark fill c1" aria-hidden="true"><use href="#i-sparkle"/></svg><svg class="icon spark fill c2" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <svg class="icon big"><use href="#i-heart"/></svg>
+      <p>อยู่ด้วยกันมาแล้ว</p>
+      <p class="days"><span id="days">0</span> วัน</p>
+      <p><svg class="icon"><use href="#i-calendar"/></svg> <span id="since"></span></p>
+    </div>
+    <button type="button" class="pill" id="albumBtn" aria-expanded="false">
+      <svg class="icon"><use href="#i-image"/></svg> <span id="albumText">รวมรูปเดือนแรก</span>
+    </button>
+    <section class="album" id="album" hidden>
+      <h2>เดือนที่1เดือดๆ</h2>
+      <div class="garland" aria-hidden="true"></div>
+      <div class="pile" id="pile"></div>
+      <p class="quote" id="quote"></p>
+      <button type="button" class="pill" id="nextBtn">
+        <svg class="icon"><use href="#i-cake"/></svg> ไปเดือนที่สอง
+      </button>
+    </section>
+    <button type="button" class="pill" id="backBtn">
+      <svg class="icon"><use href="#i-lock"/></svg> ล็อกหน้าจอ
+    </button>
+  </main>
+
+  <!-- หน้า 4: เดือนที่สอง -->
+  <section class="screen" id="month2" hidden>
+    <svg class="bunting" id="bunting" viewBox="0 0 400 70" aria-hidden="true"></svg>
+    <div class="party">
+      <svg class="icon"><use href="#i-heart"/></svg>
+      <svg class="icon cake"><use href="#i-cake"/></svg>
+      <svg class="icon"><use href="#i-heart"/></svg>
+    </div>
+    <div class="album">
+      <h2>เดือนที่สองของเรา</h2>
+      <div class="pile" id="pile2"></div>
+      <p class="quote" id="quote2"></p>
+    </div>
+    <svg class="icon big"><use href="#i-cake"/></svg>
+    <button type="button" class="pill" id="nextBtn2">
+      <svg class="icon"><use href="#i-gift"/></svg> ไปหน้าสุดท้าย
+    </button>
+    <button type="button" class="pill" id="prevBtn">กลับไปเดือนแรก</button>
+  </section>
+
+  <!-- หน้า 5: เดือนที่สาม (หน้าจบ) -->
+  <section class="screen" id="month3" hidden>
+    <svg class="bunting" id="bunting3" viewBox="0 0 400 100" aria-hidden="true"></svg>
+    <div class="party">
+      <svg class="icon"><use href="#i-gift"/></svg>
+      <svg class="icon cake"><use href="#i-cake"/></svg>
+      <svg class="icon"><use href="#i-gift"/></svg>
+    </div>
+    <div class="album">
+      <h2>เดือนที่สามของเรา</h2>
+      <div class="garland" aria-hidden="true"></div>
+      <div class="pile" id="pile3"></div>
+      <p class="quote" id="quote3"></p>
+    </div>
+    <div class="card finale">
+      <div class="orbit">
+        <div class="orbit-ring" id="orbit"></div>
+        <svg class="icon big fill"><use href="#i-heart"/></svg>
+      </div>
+      <h2 class="title3">สุขสันต์วันครบรอบ</h2>
+      <p>อยู่ด้วยกันมาแล้ว</p>
+      <p class="days"><span id="days3">0</span> วัน</p>
+      <p class="thanks" id="thanks"></p>
+      <div class="garland" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="pill" id="boomBtn">
+      <svg class="icon fill"><use href="#i-sparkle"/></svg> จุดพลุอีกครั้ง
+    </button>
+    <button type="button" class="pill" id="prev3Btn">กลับไปเดือนที่สอง</button>
+    <button type="button" class="pill" id="restartBtn">
+      <svg class="icon"><use href="#i-lock"/></svg> กลับไปหน้าแรก
+    </button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

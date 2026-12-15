@@ -1,0 +1,349 @@
+/* ===== สไตล์ภาพวาดลายเส้น ===== */
+:root {
+  --paper: #fbf6ea;
+  --ink: #2b2230;
+  --rose: #d9577a;
+  --gold: #e9a825;
+  --teal: #3d9a99;
+  --blush: #fde3e8;
+  --wash: #fff3c9;
+  --wobble: 18px 24px 16px 26px / 24px 16px 26px 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: "Mali", "Sarabun", sans-serif;
+  font-weight: 500;
+  background-color: var(--paper);
+  /* เส้นบรรทัดเหมือนสมุด */
+  background-image: linear-gradient(rgba(43, 34, 48, 0.07) 1px, transparent 1px);
+  background-size: 100% 34px;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+h1, h2, .days { font-family: "Mali", cursive; font-weight: 700; }
+h1, .album h2 {
+  text-decoration: underline wavy var(--rose) 2px;
+  text-underline-offset: 8px;
+}
+
+.screen {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ไอคอนเส้นวาด */
+.icon {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#rough);
+}
+
+.icon.big { width: 48px; height: 48px; color: var(--rose); }
+.icon.fill { fill: currentColor; fill-opacity: 0.2; } /* ลงสีน้ำจางๆ ในเส้น */
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible { outline: 3px dashed var(--rose); outline-offset: 4px; }
+
+/* ===== หน้าปก ===== */
+.stage { position: relative; width: 100%; }
+
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 4px solid var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 200px 200px 14px 14px;
+  overflow: hidden;
+  background: var(--wash);
+  box-shadow: 8px 8px 0 var(--rose);
+  filter: url(#rough);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% center;
+}
+
+.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cover-names {
+  font: 700 1.7rem "Mali", cursive;
+  color: var(--rose);
+  text-decoration: underline wavy var(--gold) 2px;
+  text-underline-offset: 8px;
+}
+.hint .icon { color: var(--rose); animation: beat 1.4s ease-in-out infinite; }
+
+.spark { position: absolute; color: var(--gold); animation: twinkle 2.4s ease-in-out infinite; }
+.stage .spark.s1 { width: 38px; height: 38px; top: -14px; right: -6px; }
+.stage .spark.s2 { width: 24px; height: 24px; top: 30%; left: -12px; animation-delay: 0.6s; color: var(--teal); }
+.stage .spark.s3 { width: 28px; height: 28px; bottom: 18%; right: -12px; animation-delay: 1.2s; }
+.stage .spark.s4 { width: 34px; height: 34px; bottom: -14px; left: 12%; animation-delay: 1.8s; color: var(--rose); }
+
+/* ===== หน้าใส่รหัส ===== */
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: var(--wash);
+}
+
+.ring::before, .ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px dashed var(--rose);
+  border-radius: 50%;
+  animation: pulse 2.6s ease-out infinite;
+}
+.ring::after { animation-delay: 1.3s; }
+
+.dots { display: flex; gap: 16px; }
+.dots span { width: 18px; height: 18px; border: 2.5px solid var(--ink); border-radius: 50% 46% 52% 48%; }
+.dots span.on { background: var(--rose); }
+.dots.wrong { animation: shake 0.4s; }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 16px; }
+
+.keypad button {
+  height: 72px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: #fffdf6;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1.5rem;
+}
+
+.keypad button:active { background: var(--blush); translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
+.keypad .zero { grid-column: 2; }
+
+/* ===== การ์ดและปุ่ม ===== */
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 24px 20px;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  background: #fffdf6;
+  box-shadow: 6px 6px 0 var(--gold);
+  filter: url(#rough);
+}
+
+.days { font-size: 3.5rem; color: var(--rose); }
+.card .spark.c1 { width: 26px; height: 26px; top: 14px; left: 16px; color: var(--gold); }
+.card .spark.c2 { width: 20px; height: 20px; top: 28px; right: 22px; color: var(--rose); animation-delay: 1s; }
+
+.pill {
+  padding: 10px 28px;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  background: var(--wash);
+  box-shadow: 4px 4px 0 var(--ink);
+  filter: url(#rough);
+  transition: translate 0.15s, box-shadow 0.15s;
+}
+
+.pill:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ink); }
+
+/* สายหัวใจ */
+.garland { display: flex; justify-content: center; gap: 8px; }
+.garland .icon { width: 18px; height: 18px; color: var(--rose); animation: bob 2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.15s); }
+.garland .icon:nth-child(3n + 2) { color: var(--gold); }
+.garland .icon:nth-child(3n) { color: var(--teal); }
+
+/* ===== อัลบั้มรูป ===== */
+#home, #month2 { max-width: none; padding-left: 4px; padding-right: 4px; }
+#home .card { max-width: 420px; }
+
+.album { width: 100%; }
+.album h2, .quote { position: relative; z-index: 10; }
+.pile { position: relative; margin: 60px 0 72px; }
+
+.polaroid {
+  position: absolute;
+  width: 38%;
+  padding: 6px 6px 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px 6px 4px 7px / 6px 3px 7px 4px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: scale 0.2s;
+  animation: drop 0.7s var(--ease, ease-out) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+/* เทปกาว */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 30%;
+  width: 40%;
+  height: 20px;
+  background: rgba(233, 168, 37, 0.45);
+  border: 1.5px dashed var(--ink);
+  rotate: -4deg;
+  z-index: 1;
+}
+
+.polaroid.front { z-index: 5; scale: 1.6; }
+
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  background: var(--blush);
+}
+
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.quote {
+  font: 700 1.3rem/1.8 "Mali", cursive;
+  color: var(--rose);
+  white-space: pre-line;
+}
+
+/* ===== เดือนที่สอง ===== */
+.party { display: flex; align-items: flex-end; gap: 20px; font-size: 1.6rem; }
+.party .icon { color: var(--rose); }
+.party .cake { width: 88px; height: 88px; color: var(--gold); }
+
+#month2 {
+  padding-top: 90px;
+  background-image:
+    radial-gradient(rgba(217, 87, 122, 0.35) 3px, transparent 4px),
+    radial-gradient(rgba(233, 168, 37, 0.45) 2px, transparent 3px),
+    linear-gradient(rgba(43, 34, 48, 0.07) 1px, transparent 1px);
+  background-size: 90px 110px, 70px 80px, 100% 34px;
+}
+
+.bunting { position: absolute; top: 0; left: 0; right: 0; margin: auto; width: min(100%, 600px); }
+
+/* ===== หน้าที่ 3 (หน้าจบ) ===== */
+#month3 {
+  max-width: none;
+  padding: 120px 4px 48px;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(233, 168, 37, 0.3), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(217, 87, 122, 0.3), transparent 55%),
+    radial-gradient(rgba(217, 87, 122, 0.35) 3px, transparent 4px),
+    radial-gradient(rgba(233, 168, 37, 0.45) 2px, transparent 3px),
+    linear-gradient(rgba(43, 34, 48, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 90px 110px, 70px 80px, 100% 34px;
+}
+
+.finale {
+  max-width: 420px;
+  background: linear-gradient(160deg, var(--wash), var(--blush));
+  box-shadow: 6px 6px 0 var(--rose);
+}
+
+.title3 {
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  line-height: 1.4;
+  color: var(--rose);
+  margin-bottom: 8px;
+  text-decoration: underline wavy var(--gold) 2px;
+  text-underline-offset: 8px;
+}
+
+.thanks { margin: 8px 0 12px; white-space: pre-line; }
+
+.orbit { position: relative; display: grid; place-items: center; width: 150px; height: 150px; margin: 0 auto; }
+.orbit > .icon.big { width: 64px; height: 64px; animation: beat 1.4s ease-in-out infinite; }
+.orbit-ring { position: absolute; inset: 0; animation: spin 12s linear infinite; }
+
+.orbit-ring .icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  transform: rotate(var(--a)) translateY(-68px);
+}
+
+/* พลุและกระดาษสี */
+#fx { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+.pop { position: absolute; width: 18px; height: 18px; animation: shoot 1.2s ease-out forwards; }
+.pop .icon { width: 100%; height: 100%; }
+.bit { position: absolute; top: -20px; width: 8px; height: 14px; border: 1.5px solid var(--ink); animation: fall linear forwards; }
+
+/* ฉากหลัง: หัวใจเส้นวาดลอยขึ้น */
+#sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.drift { position: absolute; bottom: -40px; opacity: 0; animation: rise linear infinite; }
+.drift .icon { width: 100%; height: 100%; filter: none; }
+.drift.c0 { color: var(--rose); --o: 0.6; }
+.drift.c1 { color: var(--gold); --o: 0.7; }
+.drift.c2 { color: var(--teal); --o: 0.45; }
+
+/* ===== การเปลี่ยนหน้า ===== */
+.screen.leaving { opacity: 0; scale: 0.97; filter: blur(4px); transition: 0.35s ease-in; }
+.screen[data-in="zoom"] { animation: in-zoom 0.7s var(--ease); }
+.screen[data-in="up"] { animation: in-up 0.7s var(--ease); }
+.screen[data-in="next"] { animation: in-next 0.7s var(--ease); }
+.screen[data-in="prev"] { animation: in-prev 0.7s var(--ease); }
+
+@keyframes in-zoom { from { opacity: 0; scale: 1.08; filter: blur(8px); } }
+@keyframes in-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes in-next { from { opacity: 0; translate: 80px 0; } }
+@keyframes in-prev { from { opacity: 0; translate: -80px 0; } }
+@keyframes drop { from { opacity: 0; translate: 0 -60px; } }
+@keyframes shake { 25% { translate: -10px 0; } 75% { translate: 10px 0; } }
+@keyframes beat { 50% { scale: 1.35; } }
+@keyframes bob { 50% { translate: 0 -5px; } }
+@keyframes pulse { to { scale: 1.7; opacity: 0; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes shoot { to { translate: var(--dx) var(--dy); scale: 0.2; opacity: 0; } }
+@keyframes fall { to { translate: var(--sway) 110vh; rotate: 720deg; } }
+@keyframes twinkle {
+  0%, 100% { scale: 0.6; opacity: 0.5; rotate: 0deg; }
+  50% { scale: 1.1; opacity: 1; rotate: 25deg; }
+}
+@keyframes rise {
+  0% { translate: 0 0; rotate: -15deg; opacity: 0; }
+  12%, 80% { opacity: var(--o); }
+  50% { rotate: 15deg; }
+  100% { translate: 0 -115vh; rotate: -15deg; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sky, #fx { display: none; }
+  .polaroid, .dots.wrong, .spark, .hint .icon, .ring::before, .ring::after,
+  .garland .icon, .orbit-ring, .orbit > .icon.big { animation: none; }
+}
